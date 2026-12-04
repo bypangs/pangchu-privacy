@@ -818,7 +818,7 @@
     .making-tile span { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
     html[lang="ko"] .hero-sub, html[lang="ko"] .status-body, html[lang="ko"] .mini-tile span, html[lang="ko"] .about-card p,
     html[lang="ko"] .section-title, html[lang="ko"] .section-sub, html[lang="ko"] .ip-kind, html[lang="ko"] .ip-desc,
-    html[lang="ko"] .next-list span, html[lang="ko"] .making-tile span { word-break: keep-all; overflow-wrap: break-word; }
+    html[lang="ko"] .next-list span, html[lang="ko"] .making-tile span, html[lang="ko"] .link-desc, html[lang="ko"] .game-desc { word-break: keep-all; overflow-wrap: break-word; }
     /* 게임은 지금 주력이 아니라 큰 배너 없이 글·스토어 버튼만 */
     .game-card { grid-template-columns: 1fr; }
     .game-card .game-body { padding: 24px 26px; gap: 12px; }
@@ -826,6 +826,7 @@
     .game-card .store-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     @media (max-width: 900px) { .game-card .store-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 700px) { .game-card .store-actions { grid-template-columns: 1fr; } }
+    .store-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     @media (max-width: 900px) {
       .ip-grid { grid-template-columns: 1fr 1fr; }
       .next-card { grid-template-columns: 1fr; }
@@ -1023,26 +1024,7 @@
             <span class="game-tag" data-i18n="game.tag">かわいいカジュアルジャンプゲーム</span>
             <h2 class="game-title" data-i18n="game.title">ぷにねこジャンプ</h2>
             <p class="game-desc" data-i18n="game.desc">雲いっぱいの空をかわいい猫と跳び上がるハイパーカジュアルジャンプゲームです。シンプルな左右タッチ操作、コイン集め、スキン解放、テンポのよいスコア挑戦を楽しめます。</p>
-            <div class="store-actions">
-              <a class="store-btn" href="https://play.google.com/store/apps/details?id=malrang.nayong" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.4 3.1c-.5.3-.8.8-.8 1.5v14.8c0 .7.3 1.2.8 1.5l8.9-8.9L5.4 3.1Zm10 7.8 2.4-2.4L7.8 3c-.2-.1-.4-.2-.6-.2l8.2 8.1Zm0 2.2-8.2 8.1c.2 0 .4-.1.6-.2l10-5.5-2.4-2.4Zm3.8-3.8-2.7 2.7 2.7 2.7 1.9-1c1.2-.7 1.2-2 0-2.7l-1.9-1.7Z"/></svg>
-                <span class="store-text"><span data-i18n="store.googleTitle">Google Play</span><small data-i18n="store.googleMeta">Android配信中</small></span>
-              </a>
-              <a class="store-btn microsoft-store-btn" href="https://apps.microsoft.com/detail/9p2cw64kjm68?ocid=webpdpshare" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.4 10.8 4.3v7.2H3V5.4Zm8.8-1.3L21 2.8v8.7h-9.2V4.1ZM3 12.5h7.8v7.2L3 18.6v-6.1Zm8.8 0H21v8.7l-9.2-1.3v-7.4Z"/></svg>
-                <span class="store-text"><span data-i18n="store.microsoftTitle">Microsoft Store</span><small data-i18n="store.microsoftMeta">Windows プレビュー</small></span>
-              </a>
-              <a class="store-btn app-store-btn" href="https://apps.apple.com/jp/app/id6768498966" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.6-2.8-1.8-3.4-1.9-1.5-.2-2.8.8-3.6.8-.7 0-1.9-.8-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.8 3-.8s1.8.8 3.1.8 2.1-1.1 2.8-2.3c.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.4-.9-2.4-3.6ZM15.4 5.5c.6-.8 1.1-1.9 1-3-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.6-1.3Z"/></svg>
-                <span class="store-text"><span data-i18n="store.macTitle">Mac App Store</span><small data-i18n="store.macMeta">Mac プレビュー</small></span>
-              </a>
-              <a class="store-btn iphone-store-btn" href="https://apps.apple.com/jp/app/id6768498966" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 2h8a2.5 2.5 0 0 1 2.5 2.5v15A2.5 2.5 0 0 1 16 22H8a2.5 2.5 0 0 1-2.5-2.5v-15A2.5 2.5 0 0 1 8 2Zm0 2a.5.5 0 0 0-.5.5v15a.5.5 0 0 0 .5.5h8a.5.5 0 0 0 .5-.5v-15A.5.5 0 0 0 16 4h-1.2a1 1 0 0 1-.9.6h-3.8a1 1 0 0 1-.9-.6H8Zm3 14.4h2a.8.8 0 0 1 0 1.6h-2a.8.8 0 0 1 0-1.6Z"/></svg>
-                <span class="store-text"><span data-i18n="store.iphoneTitle">iPhone App Store</span><small data-i18n="store.iphoneMeta">iPhone配信中</small></span>
-              </a>
-              <span class="store-note" data-i18n="store.note">Android・iPhone メイン版／Windows・Mac プレビュー版</span>
-              <a class="video-link" href="/videos/malangnyang-jump/" data-i18n="game.video">▶ プレイ動画を見る</a>
-            </div>
+            <div class="store-chips"><a class="ip-link" href="https://play.google.com/store/apps/details?id=malrang.nayong" target="_blank" rel="noopener"><span>Google Play</span></a><a class="ip-link" href="https://apps.microsoft.com/detail/9p2cw64kjm68?ocid=webpdpshare" target="_blank" rel="noopener"><span>Microsoft Store</span></a><a class="ip-link" href="https://apps.apple.com/jp/app/id6768498966" target="_blank" rel="noopener"><span>App Store</span></a><a class="ip-link" href="/videos/malangnyang-jump/"><span data-i18n="game.video">▶ プレイ動画を見る</span></a></div>
             <div class="features-row">
               <div class="feature-tile"><strong data-i18n="feat1.title">簡単な操作</strong><span data-i18n="feat1.desc">左右タップだけの、かんたん操作。</span></div>
               <div class="feature-tile"><strong data-i18n="feat2.title">柔らかなビジュアル</strong><span data-i18n="feat2.desc">雲、パステル、かわいい猫キャラクター。</span></div>
@@ -1056,18 +1038,7 @@
             <span class="game-tag" data-i18n="dash.tag">3D ねこランニングアドベンチャー</span>
             <h2 class="game-title" data-i18n="dash.title">ぷにねこダッシュ</h2>
             <p class="game-desc" data-i18n="dash.desc">絵本の外へ続く道を走る3Dランニングゲーム。ねことライドで3つのレーンを行き来してコインを集め、2人のライバルと順位を競います。</p>
-            <div class="store-actions">
-              <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.malangnyangi.dash" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.4 3.1c-.5.3-.8.8-.8 1.5v14.8c0 .7.3 1.2.8 1.5l8.9-8.9L5.4 3.1Zm10 7.8 2.4-2.4L7.8 3c-.2-.1-.4-.2-.6-.2l8.2 8.1Zm0 2.2-8.2 8.1c.2 0 .4-.1.6-.2l10-5.5-2.4-2.4Zm3.8-3.8-2.7 2.7 2.7 2.7 1.9-1c1.2-.7 1.2-2 0-2.7l-1.9-1.7Z"/></svg>
-                <span class="store-text"><span data-i18n="store.googleTitle">Google Play</span><small data-i18n="store.googleMeta">Android配信中</small></span>
-              </a>
-              <a class="store-btn iphone-store-btn" href="https://apps.apple.com/app/id6805716014" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 2h8a2.5 2.5 0 0 1 2.5 2.5v15A2.5 2.5 0 0 1 16 22H8a2.5 2.5 0 0 1-2.5-2.5v-15A2.5 2.5 0 0 1 8 2Zm0 2a.5.5 0 0 0-.5.5v15a.5.5 0 0 0 .5.5h8a.5.5 0 0 0 .5-.5v-15A.5.5 0 0 0 16 4h-1.2a1 1 0 0 1-.9.6h-3.8a1 1 0 0 1-.9-.6H8Zm3 14.4h2a.8.8 0 0 1 0 1.6h-2a.8.8 0 0 1 0-1.6Z"/></svg>
-                <span class="store-text"><span data-i18n="store.iphoneTitle">iPhone App Store</span><small data-i18n="store.iphoneMeta">iPhone配信中</small></span>
-              </a>
-              <span class="store-note" data-i18n="dash.soon">Android・iPhone どちらも配信中</span>
-              <a class="video-link" href="/videos/malangnyang-dash/" data-i18n="dash.video">▶ プレイ動画を見る</a>
-            </div>
+            <div class="store-chips"><a class="ip-link" href="https://play.google.com/store/apps/details?id=com.malangnyangi.dash" target="_blank" rel="noopener"><span>Google Play</span></a><a class="ip-link" href="https://apps.apple.com/app/id6805716014" target="_blank" rel="noopener"><span>App Store</span></a><a class="ip-link" href="/videos/malangnyang-dash/"><span data-i18n="dash.video">▶ プレイ動画を見る</span></a></div>
             <div class="features-row">
               <div class="feature-tile"><strong data-i18n="dash.feat1.title">片手で操作</strong><span data-i18n="dash.feat1.desc">横スワイプでレーン移動、上スワイプでジャンプ、下スワイプでダッシュ。</span></div>
               <div class="feature-tile"><strong data-i18n="dash.feat2.title">3人レース</strong><span data-i18n="dash.feat2.desc">同じ道を走るライバル2人と、リアルタイムで順位を競います。</span></div>
@@ -1411,8 +1382,8 @@
     <section class="links-section" id="links">
       <div class="wrap">
         <div class="section-label" data-i18n="links.label">公式リンク</div>
-        <div class="section-title" data-i18n="links.title">ストア＆公式リンク</div>
-        <div class="section-sub" data-i18n="links.sub">ゲームのストアページ、ポリシー、公式サポート情報をまとめています。</div>
+        <div class="section-title" data-i18n="links.title">公式リンク</div>
+        <div class="section-sub" data-i18n="links.sub">ポリシー、サポート、レーベル紹介、公式YouTubeチャンネルです。</div>
         <div class="links-grid">
           <a class="link-card" href="/privacy/">
             <div class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
@@ -1428,50 +1399,20 @@
           </a>
           <a class="link-card" href="/support/">
             <div class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></div>
-            <div class="link-title">Support</div>
-            <p class="link-desc">Official support contact for PangChu Studio apps and games.</p>
-            <div class="link-arrow"><span>Open support</span> <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+            <div class="link-title" data-i18n="linkSup.title">サポート</div>
+            <p class="link-desc" data-i18n="linkSup.desc">PangChu Studioのアプリとゲームの公式サポート窓口です。</p>
+            <div class="link-arrow"><span data-i18n="linkSup.arrow">サポートを開く</span> <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
           </a>
           <a class="link-card" href="/about/">
             <div class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></div>
-            <div class="link-title" data-i18n="link3.title">PangChu Studioについて</div>
-            <p class="link-desc" data-i18n="link3.desc">スタジオとPongNyangのゲーム、公式YouTubeチャンネルを紹介します。</p>
-            <div class="link-arrow"><span data-i18n="link3.arrow">スタジオ紹介を読む</span> <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
-          </a>
-          <a class="link-card store-link-card" href="https://play.google.com/store/apps/details?id=malrang.nayong" target="_blank" rel="noopener">
-            <div class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-            <div class="link-title" data-i18n="link4.title">Google Play · ジャンプ</div>
-            <p class="link-desc" data-i18n="link4.desc">ぷにねこジャンプの公式Google Playストア掲載ページです。</p>
-            <div class="link-arrow"><span data-i18n="link4.arrow">ストアを開く</span> <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
-          </a>
-          <a class="link-card microsoft-link-card" href="https://apps.microsoft.com/detail/9p2cw64kjm68?ocid=webpdpshare" target="_blank" rel="noopener">
-            <div class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M3 5.4 10.8 4.3v7.2H3V5.4Zm8.8-1.3L21 2.8v8.7h-9.2V4.1ZM3 12.5h7.8v7.2L3 18.6v-6.1Zm8.8 0H21v8.7l-9.2-1.3v-7.4Z"/></svg></div>
-            <div class="link-title" data-i18n="link5.title">Microsoft Store · ジャンプ</div>
-            <p class="link-desc" data-i18n="link5.desc">ぷにねこジャンプ Windows版の公式Microsoft Store掲載ページです。</p>
-            <div class="link-arrow"><span data-i18n="link5.arrow">Windowsストアを開く</span> <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
-          </a>
-                    <a class="link-card app-store-link-card" href="https://apps.apple.com/jp/app/id6768498966" target="_blank" rel="noopener">
-            <div class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.6-2.8-1.8-3.4-1.9-1.5-.2-2.8.8-3.6.8-.7 0-1.9-.8-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.8 3-.8s1.8.8 3.1.8 2.1-1.1 2.8-2.3c.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.4-.9-2.4-3.6ZM15.4 5.5c.6-.8 1.1-1.9 1-3-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.6-1.3Z"/></svg></div>
-            <div class="link-title" data-i18n="link6.title">App Store · ジャンプ</div>
-            <p class="link-desc" data-i18n="link6.desc">ぷにねこジャンプ iPhone・Mac版の公式App Store掲載ページです。</p>
-            <div class="link-arrow"><span data-i18n="link6.arrow">App Storeを開く</span> <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
-          </a>
-          <a class="link-card store-link-card" href="https://play.google.com/store/apps/details?id=com.malangnyangi.dash" target="_blank" rel="noopener">
-            <div class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-            <div class="link-title" data-i18n="link7.title">Google Play · ダッシュ</div>
-            <p class="link-desc" data-i18n="link7.desc">ぷにねこダッシュの公式Google Playストア掲載ページです。</p>
-            <div class="link-arrow"><span data-i18n="link7.arrow">ストアを開く</span> <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
-          </a>
-          <a class="link-card app-store-link-card" href="https://apps.apple.com/app/id6805716014" target="_blank" rel="noopener">
-            <div class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.6-2.8-1.8-3.4-1.9-1.5-.2-2.8.8-3.6.8-.7 0-1.9-.8-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.8 3-.8s1.8.8 3.1.8 2.1-1.1 2.8-2.3c.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.4-.9-2.4-3.6ZM15.4 5.5c.6-.8 1.1-1.9 1-3-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.6-1.3Z"/></svg></div>
-            <div class="link-title" data-i18n="link8.title">App Store · ダッシュ</div>
-            <p class="link-desc" data-i18n="link8.desc">ぷにねこダッシュ iPhone版の公式App Store掲載ページです。</p>
-            <div class="link-arrow"><span data-i18n="link8.arrow">App Storeを開く</span> <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+            <div class="link-title" data-i18n="link3.title">レーベル紹介</div>
+            <p class="link-desc" data-i18n="link3.desc">PangChu Studioのレーベル、オリジナルIP、公式チャンネルを紹介します。</p>
+            <div class="link-arrow"><span data-i18n="link3.arrow">レーベル紹介を見る</span> <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
           </a>
           <a class="link-card youtube-link-card" href="https://www.youtube.com/@pongnyang" target="_blank" rel="noopener">
             <div class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15.1V8.9l5.3 3.1-5.3 3.1Z"/></svg></div>
-            <div class="link-title" data-i18n="link9.title">YouTube · PongNyang</div>
-            <p class="link-desc" data-i18n="link9.desc">PongNyangのアニメーションと音楽を届ける公式チャンネルです。</p>
+            <div class="link-title" data-i18n="link9.title">YouTube · PongNyang AI Music</div>
+            <p class="link-desc" data-i18n="link9.desc">AIで作ったヒーリング音楽、イラスト、アニメの公式チャンネルです。</p>
             <div class="link-arrow"><span data-i18n="link9.arrow">チャンネルを開く</span> <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
           </a>
           <a class="link-card youtube-link-card" href="https://www.youtube.com/@PongNyangKids" target="_blank" rel="noopener">
@@ -1479,6 +1420,12 @@
             <div class="link-title" data-i18n="link11.title">YouTube · PongNyang Kids</div>
             <p class="link-desc" data-i18n="link11.desc">PongNyangと仲間たちの子ども向けアニメーションと童謡の専門チャンネルです。</p>
             <div class="link-arrow"><span data-i18n="link11.arrow">チャンネルを開く</span> <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+          </a>
+          <a class="link-card youtube-link-card" href="https://www.youtube.com/@panglovechu" target="_blank" rel="noopener">
+            <div class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15.1V8.9l5.3 3.1-5.3 3.1Z"/></svg></div>
+            <div class="link-title" data-i18n="link12.title">YouTube · PangChu（Seohaシリーズ）</div>
+            <p class="link-desc" data-i18n="link12.desc">AIドラマ「Seoha」シリーズを公開するチャンネルです。</p>
+            <div class="link-arrow"><span data-i18n="link9.arrow">チャンネルを開く</span> <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
           </a>
           <a class="link-card youtube-link-card" href="https://www.youtube.com/@PangChuStudio" target="_blank" rel="noopener">
             <div class="link-icon"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15.1V8.9l5.3 3.1-5.3 3.1Z"/></svg></div>
