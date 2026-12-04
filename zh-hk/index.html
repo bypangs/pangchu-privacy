@@ -787,7 +787,7 @@
     }
 
     /* ── LABEL (AI 크리에이티브 레이블 개편) ── */
-    .ip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+    .ip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
     .ip-card { background: var(--card-strong); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; scroll-margin-top: 80px; }
     .ip-badge { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; overflow: hidden; flex-shrink: 0; border: 1px solid var(--line); }
     .ip-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -795,6 +795,7 @@
     .ip-badge.kids { background: #fff6dc; color: #a86b12; }
     .ip-badge.music { background: #e6f6ef; color: #18926b; }
     .ip-badge.drama { background: #eceafb; color: #4d40b0; }
+    .ip-badge.game { background: #e8f3ff; color: #1f7fd1; }
     .ip-kind { font-size: 11px; font-weight: 700; color: var(--primary-deep); line-height: 1.4; }
     .ip-name { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
     .ip-desc { font-size: 12.5px; color: var(--muted); line-height: 1.65; flex: 1; overflow-wrap: anywhere; }
@@ -818,6 +819,13 @@
     html[lang="ko"] .hero-sub, html[lang="ko"] .status-body, html[lang="ko"] .mini-tile span, html[lang="ko"] .about-card p,
     html[lang="ko"] .section-title, html[lang="ko"] .section-sub, html[lang="ko"] .ip-kind, html[lang="ko"] .ip-desc,
     html[lang="ko"] .next-list span, html[lang="ko"] .making-tile span { word-break: keep-all; overflow-wrap: break-word; }
+    /* 게임은 지금 주력이 아니라 큰 배너 없이 글·스토어 버튼만 */
+    .game-card { grid-template-columns: 1fr; }
+    .game-card .game-body { padding: 24px 26px; gap: 12px; }
+    .game-card .game-title { font-size: 26px; }
+    .game-card .store-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 900px) { .game-card .store-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .game-card .store-actions { grid-template-columns: 1fr; } }
     @media (max-width: 900px) {
       .ip-grid { grid-template-columns: 1fr 1fr; }
       .next-card { grid-template-columns: 1fr; }
@@ -841,8 +849,8 @@
       </a>
       <nav class="nav-links">
         <a href="#label" data-i18n="nav.label">廠牌</a>
-        <a href="#game" data-i18n="nav.game">遊戲</a>
         <a href="#announcements" data-i18n="nav.updates">公告</a>
+        <a href="#game" data-i18n="nav.game">遊戲</a>
         <a href="#faq" data-i18n="nav.faq">常見問題</a>
         <a href="#contact" data-i18n="nav.contact">聯絡</a>
         <a href="#links" data-i18n="nav.links">連結</a>
@@ -909,7 +917,7 @@
     <section class="label-section" id="label">
       <div class="wrap">
         <div class="section-label" data-i18n="label.label">原創 IP</div>
-        <div class="section-title" data-i18n="label.title">一個廠牌，三個原創 IP</div>
+        <div class="section-title" data-i18n="label.title">一個廠牌，原創 IP 與遊戲</div>
         <div class="section-sub" data-i18n="label.sub">每個 IP 都有自己的世界觀和頻道，遊戲、動畫、音樂與劇集都從同一批角色發展而來。</div>
         <div class="ip-grid">
           <article class="ip-card" id="youtube">
@@ -918,7 +926,7 @@
             <h3 class="ip-name" data-i18n="ip1.name">PongNyang</h3>
             <p class="ip-desc" data-i18n="ip1.desc">戴着金色光環的白色小守護天使貓。PongNyang AI Music 頻道分享以 AI 製作的療癒音樂與插畫，也可透過專輯《오늘 하루도 애썼어요》及《啫喱貓跳跳》《啫喱貓衝刺》遊戲與牠見面。</p>
             <div class="ip-links">
-              <a class="ip-link" href="https://www.youtube.com/@pongnyang" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15.2V8.8l5.4 3.2L10 15.2Z"/></svg><span>@pongnyang</span></a><a class="ip-link" href="updates/pongnyang-today-you-worked-hard/"><span data-i18n="ip3.album">專輯消息</span></a><a class="ip-link" href="#game"><span data-i18n="ip1.games">查看遊戲</span></a><a class="ip-link" href="/videos/pongnyang-window-seed/"><span data-i18n="youtube.episode">觀看第 1 集《窗台上的種子》</span></a>
+              <a class="ip-link" href="https://www.youtube.com/@pongnyang" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15.2V8.8l5.4 3.2L10 15.2Z"/></svg><span>@pongnyang</span></a><a class="ip-link" href="updates/pongnyang-today-you-worked-hard/"><span data-i18n="ip3.album">專輯消息</span></a><a class="ip-link" href="/videos/pongnyang-window-seed/"><span data-i18n="youtube.episode">觀看第 1 集《窗台上的種子》</span></a>
             </div>
           </article>
           <article class="ip-card" id="kids">
@@ -939,6 +947,65 @@
               <a class="ip-link" href="https://www.youtube.com/@panglovechu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15.2V8.8l5.4 3.2L10 15.2Z"/></svg><span>@panglovechu</span></a>
             </div>
           </article>
+          <article class="ip-card" id="games">
+            <div class="ip-badge game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg></div>
+            <div class="ip-kind" data-i18n="ip5.kind">遊戲廠牌</div>
+            <h3 class="ip-name" data-i18n="ip5.name">PongNyang Games</h3>
+            <p class="ip-desc" data-i18n="ip5.desc">以 PongNyang 為主角的休閒遊戲。《啫喱貓跳跳》與《啫喱貓衝刺》現已推出，衝刺續作及 PongNyang War（暫名）正在開發中。</p>
+            <div class="ip-links">
+              <a class="ip-link" href="#game"><span data-i18n="ip1.games">查看遊戲</span></a><a class="ip-link" href="https://www.youtube.com/@PangChuStudio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15.2V8.8l5.4 3.2L10 15.2Z"/></svg><span>@PangChuStudio</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ANNOUNCEMENTS -->
+    <section class="announce-section" id="announcements">
+      <div class="wrap">
+        <div class="section-label" data-i18n="ann.label">公告</div>
+        <div class="section-title" data-i18n="ann.title">更新與公告</div>
+        <div class="section-sub" data-i18n="ann.sub">來自 PangChu Studio 的最新消息。</div>
+        <div class="announce-list">
+          <details class="announce-item announce-accordion">
+            <summary class="announce-summary"><span class="announce-badge badge-important" data-i18n="ann.badge.important">重要</span><span class="announce-game" data-i18n="tag.music">音樂</span><span class="announce-title" data-i18n="ann14.title">PongNyang《오늘 하루도 애썼어요》專輯發行獲批</span><time class="announce-date" datetime="2026-11-24T19:31:32+09:00">2026.11.24</time><span class="announce-chevron" aria-hidden="true"></span></summary>
+            <div class="announce-desc"><span data-i18n="ann14.desc">PongNyang 專輯《오늘 하루도 애썼어요》已獲批准發行，預定於 2026 年 11 月 29 日推出。</span> <a class="announce-detail-link" href="updates/pongnyang-today-you-worked-hard/" data-i18n="ann14.link">查看專輯發行公告</a></div>
+          </details>
+          <details class="announce-item announce-accordion">
+            <summary class="announce-summary"><span class="announce-badge badge-new" data-i18n="ann.badge.new">新</span><span class="announce-game" data-i18n="tag.studio">工作室</span><span class="announce-title" data-i18n="ann13.title">英文及韓文名稱更新為「PongNyang」</span><time class="announce-date">2026.10.24</time><span class="announce-chevron" aria-hidden="true"></span></summary>
+            <div class="announce-desc"><span data-i18n="ann13.desc">系列的英文及韓文名稱已由「MalangNyang」更新為「PongNyang」。香港地區的遊戲名稱《啫喱貓跳跳》與《啫喱貓衝刺》維持不變。我們亦已開設 PongNyang 官方 YouTube 頻道。</span> <a class="announce-detail-link" href="https://www.youtube.com/@pongnyang" target="_blank" rel="noopener" data-i18n="ann13.link">前往 YouTube 頻道</a></div>
+          </details>
+          <details class="announce-item announce-accordion">
+            <summary class="announce-summary"><span class="announce-badge badge-new" data-i18n="ann.badge.new">新</span><span class="announce-game" data-i18n="tag.dash">衝刺</span><span class="announce-title" data-i18n="ann12.title">《啫喱貓衝刺》已在 Google Play 正式上線</span><time class="announce-date">2026.09.14</time><span class="announce-chevron" aria-hidden="true"></span></summary>
+            <div class="announce-desc"><span data-i18n="ann12.desc">《啫喱貓衝刺》已在 Google Play（Android）正式上線，iPhone 版亦可在 App Store 下載。</span> <a class="announce-detail-link" href="https://play.google.com/store/apps/details?id=com.malangnyangi.dash" target="_blank" rel="noopener" data-i18n="ann12.link">在 Google Play 查看</a> <a class="announce-detail-link" href="https://apps.apple.com/app/id6805716014" target="_blank" rel="noopener">App Store</a></div>
+          </details>
+          <details class="announce-item announce-accordion">
+            <summary class="announce-summary"><span class="announce-badge badge-new" data-i18n="ann.badge.new">新</span><span class="announce-game" data-i18n="tag.jump">跳跳</span><span class="announce-title" data-i18n="ann11.title">啫喱貓跳跳更新紀錄</span><time class="announce-date">2026.08.13</time><span class="announce-chevron" aria-hidden="true"></span></summary>
+            <div class="announce-desc"><span data-i18n="ann11.desc">所有版本更新內容集中在同一篇文章，並按最新版本排序。</span> <a class="announce-detail-link" href="updates/#patch-notes" data-i18n="ann11.link">查看全部更新紀錄</a></div>
+          </details>
+        </div>
+        <div class="announce-footer">
+          <p class="announce-home-note" data-i18n="ann.homeNote">首頁顯示最新4則消息，較早的內容會保留在公告板。</p>
+          <a class="announce-all-link" href="updates/"><span data-i18n="ann.all">查看全部公告</span><span class="announce-count">13</span><span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+
+    <!-- MAKING: 제작 방식 -->
+    <section class="making-section" id="making">
+      <div class="wrap">
+        <div class="section-label" data-i18n="make.label">製作方式</div>
+        <div class="section-title" data-i18n="make.title">由人策劃，與 AI 共同製作</div>
+        <div class="section-sub" data-i18n="make.sub">PangChu Studio 作為 AI 創意廠牌的製作方式。</div>
+        <div class="making-grid">
+          <div class="making-tile"><strong data-i18n="make1.title">原創角色與故事</strong><span data-i18n="make1.desc">角色、世界觀與劇本均由工作室親自策劃及撰寫。</span></div>
+          <div class="making-tile"><strong data-i18n="make2.title">以生成式 AI 製作</strong><span data-i18n="make2.desc">影片、圖像及音樂以生成式 AI 工具製作，公開前由工作室剪輯及審核。</span></div>
+          <div class="making-tile"><strong data-i18n="make3.title">一個世界，多種形式</strong><span data-i18n="make3.desc">同一批角色穿梭於遊戲、動畫、音樂與劇集之間。</span></div>
         </div>
       </div>
     </section>
@@ -952,11 +1019,6 @@
         <div class="section-title" data-i18n="games.title">PangChu Studio 遊戲</div>
         <div class="section-sub" data-i18n="games.sub">柔和可愛，輕鬆上手的作品。</div>
         <article class="game-card">
-          <div class="game-visual">
-            <div class="banner-frame">
-              <img src="../images/pongnyang-game-cover-2d.jpg" alt="啫喱貓跳跳 2D 插畫" width="1280" height="720" decoding="async" />
-            </div>
-          </div>
           <div class="game-body">
             <span class="game-tag" data-i18n="game.tag">可愛休閒跳躍遊戲</span>
             <h2 class="game-title" data-i18n="game.title">啫喱貓跳跳</h2>
@@ -990,11 +1052,6 @@
         </article>
 
         <article class="game-card">
-          <div class="game-visual">
-            <div class="banner-frame">
-              <img src="../images/pongnyang-game-cover-2d.jpg" alt="啫喱貓衝刺 2D 插畫" width="1280" height="720" decoding="async" loading="lazy" />
-            </div>
-          </div>
           <div class="game-body">
             <span class="game-tag" data-i18n="dash.tag">3D 貓咪跑酷冒險</span>
             <h2 class="game-title" data-i18n="dash.title">啫喱貓衝刺</h2>
@@ -1187,56 +1244,6 @@
         </section>
 
 
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- ANNOUNCEMENTS -->
-    <section class="announce-section" id="announcements">
-      <div class="wrap">
-        <div class="section-label" data-i18n="ann.label">公告</div>
-        <div class="section-title" data-i18n="ann.title">更新與公告</div>
-        <div class="section-sub" data-i18n="ann.sub">來自 PangChu Studio 的最新消息。</div>
-        <div class="announce-list">
-          <details class="announce-item announce-accordion">
-            <summary class="announce-summary"><span class="announce-badge badge-important" data-i18n="ann.badge.important">重要</span><span class="announce-game" data-i18n="tag.music">音樂</span><span class="announce-title" data-i18n="ann14.title">PongNyang《오늘 하루도 애썼어요》專輯發行獲批</span><time class="announce-date" datetime="2026-11-24T19:31:32+09:00">2026.11.24</time><span class="announce-chevron" aria-hidden="true"></span></summary>
-            <div class="announce-desc"><span data-i18n="ann14.desc">PongNyang 專輯《오늘 하루도 애썼어요》已獲批准發行，預定於 2026 年 11 月 29 日推出。</span> <a class="announce-detail-link" href="updates/pongnyang-today-you-worked-hard/" data-i18n="ann14.link">查看專輯發行公告</a></div>
-          </details>
-          <details class="announce-item announce-accordion">
-            <summary class="announce-summary"><span class="announce-badge badge-new" data-i18n="ann.badge.new">新</span><span class="announce-game" data-i18n="tag.studio">工作室</span><span class="announce-title" data-i18n="ann13.title">英文及韓文名稱更新為「PongNyang」</span><time class="announce-date">2026.10.24</time><span class="announce-chevron" aria-hidden="true"></span></summary>
-            <div class="announce-desc"><span data-i18n="ann13.desc">系列的英文及韓文名稱已由「MalangNyang」更新為「PongNyang」。香港地區的遊戲名稱《啫喱貓跳跳》與《啫喱貓衝刺》維持不變。我們亦已開設 PongNyang 官方 YouTube 頻道。</span> <a class="announce-detail-link" href="https://www.youtube.com/@pongnyang" target="_blank" rel="noopener" data-i18n="ann13.link">前往 YouTube 頻道</a></div>
-          </details>
-          <details class="announce-item announce-accordion">
-            <summary class="announce-summary"><span class="announce-badge badge-new" data-i18n="ann.badge.new">新</span><span class="announce-game" data-i18n="tag.dash">衝刺</span><span class="announce-title" data-i18n="ann12.title">《啫喱貓衝刺》已在 Google Play 正式上線</span><time class="announce-date">2026.09.14</time><span class="announce-chevron" aria-hidden="true"></span></summary>
-            <div class="announce-desc"><span data-i18n="ann12.desc">《啫喱貓衝刺》已在 Google Play（Android）正式上線，iPhone 版亦可在 App Store 下載。</span> <a class="announce-detail-link" href="https://play.google.com/store/apps/details?id=com.malangnyangi.dash" target="_blank" rel="noopener" data-i18n="ann12.link">在 Google Play 查看</a> <a class="announce-detail-link" href="https://apps.apple.com/app/id6805716014" target="_blank" rel="noopener">App Store</a></div>
-          </details>
-          <details class="announce-item announce-accordion">
-            <summary class="announce-summary"><span class="announce-badge badge-new" data-i18n="ann.badge.new">新</span><span class="announce-game" data-i18n="tag.jump">跳跳</span><span class="announce-title" data-i18n="ann11.title">啫喱貓跳跳更新紀錄</span><time class="announce-date">2026.08.13</time><span class="announce-chevron" aria-hidden="true"></span></summary>
-            <div class="announce-desc"><span data-i18n="ann11.desc">所有版本更新內容集中在同一篇文章，並按最新版本排序。</span> <a class="announce-detail-link" href="updates/#patch-notes" data-i18n="ann11.link">查看全部更新紀錄</a></div>
-          </details>
-        </div>
-        <div class="announce-footer">
-          <p class="announce-home-note" data-i18n="ann.homeNote">首頁顯示最新4則消息，較早的內容會保留在公告板。</p>
-          <a class="announce-all-link" href="updates/"><span data-i18n="ann.all">查看全部公告</span><span class="announce-count">13</span><span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-
-    <!-- MAKING: 제작 방식 -->
-    <section class="making-section" id="making">
-      <div class="wrap">
-        <div class="section-label" data-i18n="make.label">製作方式</div>
-        <div class="section-title" data-i18n="make.title">由人策劃，與 AI 共同製作</div>
-        <div class="section-sub" data-i18n="make.sub">PangChu Studio 作為 AI 創意廠牌的製作方式。</div>
-        <div class="making-grid">
-          <div class="making-tile"><strong data-i18n="make1.title">原創角色與故事</strong><span data-i18n="make1.desc">角色、世界觀與劇本均由工作室親自策劃及撰寫。</span></div>
-          <div class="making-tile"><strong data-i18n="make2.title">以生成式 AI 製作</strong><span data-i18n="make2.desc">影片、圖像及音樂以生成式 AI 工具製作，公開前由工作室剪輯及審核。</span></div>
-          <div class="making-tile"><strong data-i18n="make3.title">一個世界，多種形式</strong><span data-i18n="make3.desc">同一批角色穿梭於遊戲、動畫、音樂與劇集之間。</span></div>
-        </div>
       </div>
     </section>
 

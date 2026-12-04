@@ -787,7 +787,7 @@
     }
 
     /* ── LABEL (AI 크리에이티브 레이블 개편) ── */
-    .ip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+    .ip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
     .ip-card { background: var(--card-strong); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; scroll-margin-top: 80px; }
     .ip-badge { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; overflow: hidden; flex-shrink: 0; border: 1px solid var(--line); }
     .ip-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -795,6 +795,7 @@
     .ip-badge.kids { background: #fff6dc; color: #a86b12; }
     .ip-badge.music { background: #e6f6ef; color: #18926b; }
     .ip-badge.drama { background: #eceafb; color: #4d40b0; }
+    .ip-badge.game { background: #e8f3ff; color: #1f7fd1; }
     .ip-kind { font-size: 11px; font-weight: 700; color: var(--primary-deep); line-height: 1.4; }
     .ip-name { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
     .ip-desc { font-size: 12.5px; color: var(--muted); line-height: 1.65; flex: 1; overflow-wrap: anywhere; }
@@ -818,6 +819,13 @@
     html[lang="ko"] .hero-sub, html[lang="ko"] .status-body, html[lang="ko"] .mini-tile span, html[lang="ko"] .about-card p,
     html[lang="ko"] .section-title, html[lang="ko"] .section-sub, html[lang="ko"] .ip-kind, html[lang="ko"] .ip-desc,
     html[lang="ko"] .next-list span, html[lang="ko"] .making-tile span { word-break: keep-all; overflow-wrap: break-word; }
+    /* 게임은 지금 주력이 아니라 큰 배너 없이 글·스토어 버튼만 */
+    .game-card { grid-template-columns: 1fr; }
+    .game-card .game-body { padding: 24px 26px; gap: 12px; }
+    .game-card .game-title { font-size: 26px; }
+    .game-card .store-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 900px) { .game-card .store-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .game-card .store-actions { grid-template-columns: 1fr; } }
     @media (max-width: 900px) {
       .ip-grid { grid-template-columns: 1fr 1fr; }
       .next-card { grid-template-columns: 1fr; }
@@ -841,8 +849,8 @@
       </a>
       <nav class="nav-links">
         <a href="#label" data-i18n="nav.label">Selo</a>
-        <a href="#game" data-i18n="nav.game">Jogo</a>
         <a href="#announcements" data-i18n="nav.updates">Novidades</a>
+        <a href="#game" data-i18n="nav.game">Jogo</a>
         <a href="#faq" data-i18n="nav.faq">Perguntas</a>
         <a href="#contact" data-i18n="nav.contact">Contato</a>
         <a href="#links" data-i18n="nav.links">Links</a>
@@ -909,7 +917,7 @@
     <section class="label-section" id="label">
       <div class="wrap">
         <div class="section-label" data-i18n="label.label">IPs originais</div>
-        <div class="section-title" data-i18n="label.title">Um selo, três IPs originais</div>
+        <div class="section-title" data-i18n="label.title">Um selo: IPs originais e jogos</div>
         <div class="section-sub" data-i18n="label.sub">Cada IP tem seu próprio mundo e seu próprio canal. Jogos, animações, músicas e dramas nascem dos mesmos personagens.</div>
         <div class="ip-grid">
           <article class="ip-card" id="youtube">
@@ -918,7 +926,7 @@
             <h3 class="ip-name" data-i18n="ip1.name">PongNyang</h3>
             <p class="ip-desc" data-i18n="ip1.desc">Um gatinho guardião branco com auréola dourada. O canal PongNyang AI Music traz músicas relaxantes e desenhos feitos com IA, o álbum “오늘 하루도 애썼어요” e os jogos Gatinho Pula-Pula e Gatinho Corre-Corre.</p>
             <div class="ip-links">
-              <a class="ip-link" href="https://www.youtube.com/@pongnyang" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15.2V8.8l5.4 3.2L10 15.2Z"/></svg><span>@pongnyang</span></a><a class="ip-link" href="updates/pongnyang-today-you-worked-hard/"><span data-i18n="ip3.album">Novidades do álbum</span></a><a class="ip-link" href="#game"><span data-i18n="ip1.games">Ver os jogos</span></a><a class="ip-link" href="/videos/pongnyang-window-seed/"><span data-i18n="youtube.episode">Veja o episódio 1 · A semente na janela</span></a>
+              <a class="ip-link" href="https://www.youtube.com/@pongnyang" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15.2V8.8l5.4 3.2L10 15.2Z"/></svg><span>@pongnyang</span></a><a class="ip-link" href="updates/pongnyang-today-you-worked-hard/"><span data-i18n="ip3.album">Novidades do álbum</span></a><a class="ip-link" href="/videos/pongnyang-window-seed/"><span data-i18n="youtube.episode">Veja o episódio 1 · A semente na janela</span></a>
             </div>
           </article>
           <article class="ip-card" id="kids">
@@ -939,6 +947,65 @@
               <a class="ip-link" href="https://www.youtube.com/@panglovechu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15.2V8.8l5.4 3.2L10 15.2Z"/></svg><span>@panglovechu</span></a>
             </div>
           </article>
+          <article class="ip-card" id="games">
+            <div class="ip-badge game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg></div>
+            <div class="ip-kind" data-i18n="ip5.kind">Selo de jogos</div>
+            <h3 class="ip-name" data-i18n="ip5.name">PongNyang Games</h3>
+            <p class="ip-desc" data-i18n="ip5.desc">Jogos casuais estrelados por PongNyang. Gatinho Pula-Pula e Gatinho Corre-Corre já estão disponíveis; uma sequência do Corre-Corre e PongNyang War (título provisório) estão em desenvolvimento.</p>
+            <div class="ip-links">
+              <a class="ip-link" href="#game"><span data-i18n="ip1.games">Ver os jogos</span></a><a class="ip-link" href="https://www.youtube.com/@PangChuStudio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15.2V8.8l5.4 3.2L10 15.2Z"/></svg><span>@PangChuStudio</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ANNOUNCEMENTS -->
+    <section class="announce-section" id="announcements">
+      <div class="wrap">
+        <div class="section-label" data-i18n="ann.label">Comunicados</div>
+        <div class="section-title" data-i18n="ann.title">Novidades e Avisos</div>
+        <div class="section-sub" data-i18n="ann.sub">Últimas notícias e atualizações da PangChu Studio.</div>
+        <div class="announce-list">
+          <details class="announce-item announce-accordion">
+            <summary class="announce-summary"><span class="announce-badge badge-important" data-i18n="ann.badge.important">Importante</span><span class="announce-game" data-i18n="tag.music">Música</span><span class="announce-title" data-i18n="ann14.title">Álbum “오늘 하루도 애썼어요” de PongNyang aprovado</span><time class="announce-date" datetime="2026-11-24T19:31:32+09:00">2026.11.24</time><span class="announce-chevron" aria-hidden="true"></span></summary>
+            <div class="announce-desc"><span data-i18n="ann14.desc">O álbum “오늘 하루도 애썼어요”, de PongNyang, foi aprovado para lançamento. A data prevista é 29 de novembro de 2026.</span> <a class="announce-detail-link" href="updates/pongnyang-today-you-worked-hard/" data-i18n="ann14.link">Ver aviso do álbum</a></div>
+          </details>
+          <details class="announce-item announce-accordion">
+            <summary class="announce-summary"><span class="announce-badge badge-new" data-i18n="ann.badge.new">Novo</span><span class="announce-game" data-i18n="tag.studio">Estúdio</span><span class="announce-title" data-i18n="ann13.title">Novo nome em inglês e coreano: PongNyang</span><time class="announce-date">2026.10.24</time><span class="announce-chevron" aria-hidden="true"></span></summary>
+            <div class="announce-desc"><span data-i18n="ann13.desc">O nome da série em inglês e coreano mudou de MalangNyang para PongNyang. No Brasil, os nomes Gatinho Pula-Pula e Gatinho Corre-Corre continuam os mesmos. Também abrimos o canal oficial PongNyang no YouTube.</span> <a class="announce-detail-link" href="https://www.youtube.com/@pongnyang" target="_blank" rel="noopener" data-i18n="ann13.link">Ver o canal no YouTube</a></div>
+          </details>
+          <details class="announce-item announce-accordion">
+            <summary class="announce-summary"><span class="announce-badge badge-new" data-i18n="ann.badge.new">Novo</span><span class="announce-game" data-i18n="tag.dash">Dash</span><span class="announce-title" data-i18n="ann12.title">Gatinho Corre-Corre já está disponível no Google Play</span><time class="announce-date">2026.09.14</time><span class="announce-chevron" aria-hidden="true"></span></summary>
+            <div class="announce-desc"><span data-i18n="ann12.desc">Gatinho Corre-Corre foi lançado no Google Play para Android. A versão para iPhone também já está disponível na App Store.</span> <a class="announce-detail-link" href="https://play.google.com/store/apps/details?id=com.malangnyangi.dash" target="_blank" rel="noopener" data-i18n="ann12.link">Ver no Google Play</a> <a class="announce-detail-link" href="https://apps.apple.com/app/id6805716014" target="_blank" rel="noopener">App Store</a></div>
+          </details>
+          <details class="announce-item announce-accordion">
+            <summary class="announce-summary"><span class="announce-badge badge-new" data-i18n="ann.badge.new">Novo</span><span class="announce-game" data-i18n="tag.jump">Pula-Pula</span><span class="announce-title" data-i18n="ann11.title">Notas de atualização de Gatinho Pula-Pula</span><time class="announce-date">2026.08.13</time><span class="announce-chevron" aria-hidden="true"></span></summary>
+            <div class="announce-desc"><span data-i18n="ann11.desc">Todas as notas de versão ficam reunidas em um único post, da atualização mais recente para a mais antiga.</span> <a class="announce-detail-link" href="updates/#patch-notes" data-i18n="ann11.link">Ver todas as notas</a></div>
+          </details>
+        </div>
+        <div class="announce-footer">
+          <p class="announce-home-note" data-i18n="ann.homeNote">A página inicial mostra as quatro publicações mais recentes; as anteriores ficam no mural de avisos.</p>
+          <a class="announce-all-link" href="updates/"><span data-i18n="ann.all">Ver todas as atualizações</span><span class="announce-count">13</span><span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+
+    <!-- MAKING: 제작 방식 -->
+    <section class="making-section" id="making">
+      <div class="wrap">
+        <div class="section-label" data-i18n="make.label">Como criamos</div>
+        <div class="section-title" data-i18n="make.title">Planejado por pessoas, feito com IA</div>
+        <div class="section-sub" data-i18n="make.sub">Como a PangChu Studio trabalha como selo criativo de IA.</div>
+        <div class="making-grid">
+          <div class="making-tile"><strong data-i18n="make1.title">Personagens e histórias originais</strong><span data-i18n="make1.desc">Personagens, mundos e roteiros são planejados e escritos no estúdio.</span></div>
+          <div class="making-tile"><strong data-i18n="make2.title">Feito com IA generativa</strong><span data-i18n="make2.desc">Vídeo, imagens e música são feitos com ferramentas de IA generativa e editados e revisados pelo estúdio antes do lançamento.</span></div>
+          <div class="making-tile"><strong data-i18n="make3.title">Um mundo, vários formatos</strong><span data-i18n="make3.desc">Os mesmos personagens aparecem em jogos, animações, músicas e dramas.</span></div>
         </div>
       </div>
     </section>
@@ -952,11 +1019,6 @@
         <div class="section-title" data-i18n="games.title">Jogos da PangChu Studio</div>
         <div class="section-sub" data-i18n="games.sub">Títulos suaves e alegres, feitos para partidas rápidas.</div>
         <article class="game-card">
-          <div class="game-visual">
-            <div class="banner-frame">
-              <img src="../images/pongnyang-game-cover-2d.jpg" alt="Ilustração 2D de Gatinho Pula-Pula" width="1280" height="720" decoding="async" />
-            </div>
-          </div>
           <div class="game-body">
             <span class="game-tag" data-i18n="game.tag">Jogo Casual de Pulo Fofo</span>
             <h2 class="game-title" data-i18n="game.title">Gatinho Pula-Pula</h2>
@@ -990,11 +1052,6 @@
         </article>
 
         <article class="game-card">
-          <div class="game-visual">
-            <div class="banner-frame">
-              <img src="../images/pongnyang-game-cover-2d.jpg" alt="Ilustração 2D de Gatinho Corre-Corre" width="1280" height="720" decoding="async" loading="lazy" />
-            </div>
-          </div>
           <div class="game-body">
             <span class="game-tag" data-i18n="dash.tag">Aventura de Corrida 3D</span>
             <h2 class="game-title" data-i18n="dash.title">Gatinho Corre-Corre</h2>
@@ -1187,56 +1244,6 @@
         </section>
 
 
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- ANNOUNCEMENTS -->
-    <section class="announce-section" id="announcements">
-      <div class="wrap">
-        <div class="section-label" data-i18n="ann.label">Comunicados</div>
-        <div class="section-title" data-i18n="ann.title">Novidades e Avisos</div>
-        <div class="section-sub" data-i18n="ann.sub">Últimas notícias e atualizações da PangChu Studio.</div>
-        <div class="announce-list">
-          <details class="announce-item announce-accordion">
-            <summary class="announce-summary"><span class="announce-badge badge-important" data-i18n="ann.badge.important">Importante</span><span class="announce-game" data-i18n="tag.music">Música</span><span class="announce-title" data-i18n="ann14.title">Álbum “오늘 하루도 애썼어요” de PongNyang aprovado</span><time class="announce-date" datetime="2026-11-24T19:31:32+09:00">2026.11.24</time><span class="announce-chevron" aria-hidden="true"></span></summary>
-            <div class="announce-desc"><span data-i18n="ann14.desc">O álbum “오늘 하루도 애썼어요”, de PongNyang, foi aprovado para lançamento. A data prevista é 29 de novembro de 2026.</span> <a class="announce-detail-link" href="updates/pongnyang-today-you-worked-hard/" data-i18n="ann14.link">Ver aviso do álbum</a></div>
-          </details>
-          <details class="announce-item announce-accordion">
-            <summary class="announce-summary"><span class="announce-badge badge-new" data-i18n="ann.badge.new">Novo</span><span class="announce-game" data-i18n="tag.studio">Estúdio</span><span class="announce-title" data-i18n="ann13.title">Novo nome em inglês e coreano: PongNyang</span><time class="announce-date">2026.10.24</time><span class="announce-chevron" aria-hidden="true"></span></summary>
-            <div class="announce-desc"><span data-i18n="ann13.desc">O nome da série em inglês e coreano mudou de MalangNyang para PongNyang. No Brasil, os nomes Gatinho Pula-Pula e Gatinho Corre-Corre continuam os mesmos. Também abrimos o canal oficial PongNyang no YouTube.</span> <a class="announce-detail-link" href="https://www.youtube.com/@pongnyang" target="_blank" rel="noopener" data-i18n="ann13.link">Ver o canal no YouTube</a></div>
-          </details>
-          <details class="announce-item announce-accordion">
-            <summary class="announce-summary"><span class="announce-badge badge-new" data-i18n="ann.badge.new">Novo</span><span class="announce-game" data-i18n="tag.dash">Dash</span><span class="announce-title" data-i18n="ann12.title">Gatinho Corre-Corre já está disponível no Google Play</span><time class="announce-date">2026.09.14</time><span class="announce-chevron" aria-hidden="true"></span></summary>
-            <div class="announce-desc"><span data-i18n="ann12.desc">Gatinho Corre-Corre foi lançado no Google Play para Android. A versão para iPhone também já está disponível na App Store.</span> <a class="announce-detail-link" href="https://play.google.com/store/apps/details?id=com.malangnyangi.dash" target="_blank" rel="noopener" data-i18n="ann12.link">Ver no Google Play</a> <a class="announce-detail-link" href="https://apps.apple.com/app/id6805716014" target="_blank" rel="noopener">App Store</a></div>
-          </details>
-          <details class="announce-item announce-accordion">
-            <summary class="announce-summary"><span class="announce-badge badge-new" data-i18n="ann.badge.new">Novo</span><span class="announce-game" data-i18n="tag.jump">Pula-Pula</span><span class="announce-title" data-i18n="ann11.title">Notas de atualização de Gatinho Pula-Pula</span><time class="announce-date">2026.08.13</time><span class="announce-chevron" aria-hidden="true"></span></summary>
-            <div class="announce-desc"><span data-i18n="ann11.desc">Todas as notas de versão ficam reunidas em um único post, da atualização mais recente para a mais antiga.</span> <a class="announce-detail-link" href="updates/#patch-notes" data-i18n="ann11.link">Ver todas as notas</a></div>
-          </details>
-        </div>
-        <div class="announce-footer">
-          <p class="announce-home-note" data-i18n="ann.homeNote">A página inicial mostra as quatro publicações mais recentes; as anteriores ficam no mural de avisos.</p>
-          <a class="announce-all-link" href="updates/"><span data-i18n="ann.all">Ver todas as atualizações</span><span class="announce-count">13</span><span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-
-    <!-- MAKING: 제작 방식 -->
-    <section class="making-section" id="making">
-      <div class="wrap">
-        <div class="section-label" data-i18n="make.label">Como criamos</div>
-        <div class="section-title" data-i18n="make.title">Planejado por pessoas, feito com IA</div>
-        <div class="section-sub" data-i18n="make.sub">Como a PangChu Studio trabalha como selo criativo de IA.</div>
-        <div class="making-grid">
-          <div class="making-tile"><strong data-i18n="make1.title">Personagens e histórias originais</strong><span data-i18n="make1.desc">Personagens, mundos e roteiros são planejados e escritos no estúdio.</span></div>
-          <div class="making-tile"><strong data-i18n="make2.title">Feito com IA generativa</strong><span data-i18n="make2.desc">Vídeo, imagens e música são feitos com ferramentas de IA generativa e editados e revisados pelo estúdio antes do lançamento.</span></div>
-          <div class="making-tile"><strong data-i18n="make3.title">Um mundo, vários formatos</strong><span data-i18n="make3.desc">Os mesmos personagens aparecem em jogos, animações, músicas e dramas.</span></div>
-        </div>
       </div>
     </section>
 

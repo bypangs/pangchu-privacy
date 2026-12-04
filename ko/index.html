@@ -793,7 +793,7 @@
     }
 
     /* ── LABEL (AI 크리에이티브 레이블 개편) ── */
-    .ip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+    .ip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
     .ip-card { background: var(--card-strong); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; scroll-margin-top: 80px; }
     .ip-badge { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; overflow: hidden; flex-shrink: 0; border: 1px solid var(--line); }
     .ip-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -801,6 +801,7 @@
     .ip-badge.kids { background: #fff6dc; color: #a86b12; }
     .ip-badge.music { background: #e6f6ef; color: #18926b; }
     .ip-badge.drama { background: #eceafb; color: #4d40b0; }
+    .ip-badge.game { background: #e8f3ff; color: #1f7fd1; }
     .ip-kind { font-size: 11px; font-weight: 700; color: var(--primary-deep); line-height: 1.4; }
     .ip-name { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
     .ip-desc { font-size: 12.5px; color: var(--muted); line-height: 1.65; flex: 1; overflow-wrap: anywhere; }
@@ -824,6 +825,13 @@
     html[lang="ko"] .hero-sub, html[lang="ko"] .status-body, html[lang="ko"] .mini-tile span, html[lang="ko"] .about-card p,
     html[lang="ko"] .section-title, html[lang="ko"] .section-sub, html[lang="ko"] .ip-kind, html[lang="ko"] .ip-desc,
     html[lang="ko"] .next-list span, html[lang="ko"] .making-tile span { word-break: keep-all; overflow-wrap: break-word; }
+    /* 게임은 지금 주력이 아니라 큰 배너 없이 글·스토어 버튼만 */
+    .game-card { grid-template-columns: 1fr; }
+    .game-card .game-body { padding: 24px 26px; gap: 12px; }
+    .game-card .game-title { font-size: 26px; }
+    .game-card .store-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 900px) { .game-card .store-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .game-card .store-actions { grid-template-columns: 1fr; } }
     @media (max-width: 900px) {
       .ip-grid { grid-template-columns: 1fr 1fr; }
       .next-card { grid-template-columns: 1fr; }
@@ -847,8 +855,8 @@
       </a>
       <nav class="nav-links">
         <a href="#label" data-i18n="nav.label">레이블</a>
-        <a href="#game" data-i18n="nav.game">게임</a>
         <a href="#announcements" data-i18n="nav.updates">공지</a>
+        <a href="#game" data-i18n="nav.game">게임</a>
         <a href="#faq" data-i18n="nav.faq">자주 묻는 질문</a>
         <a href="#contact" data-i18n="nav.contact">문의</a>
         <a href="#links" data-i18n="nav.links">링크</a>
@@ -915,7 +923,7 @@
     <section class="label-section" id="label">
       <div class="wrap">
         <div class="section-label" data-i18n="label.label">오리지널 IP</div>
-        <div class="section-title" data-i18n="label.title">하나의 레이블, 세 개의 오리지널 IP</div>
+        <div class="section-title" data-i18n="label.title">하나의 레이블, 오리지널 IP와 게임</div>
         <div class="section-sub" data-i18n="label.sub">IP마다 자기 세계관과 채널이 있습니다. 같은 캐릭터에서 게임·애니메이션·음악·드라마가 자라납니다.</div>
         <div class="ip-grid">
           <article class="ip-card" id="youtube">
@@ -924,7 +932,7 @@
             <h3 class="ip-name" data-i18n="ip1.name">퐁냥</h3>
             <p class="ip-desc" data-i18n="ip1.desc">금빛 후광을 단 작은 하얀 수호천사 고양이. 퐁냥 AI 뮤직 채널에서 AI로 만든 힐링 음악과 그림을 전하고, 앨범 「오늘 하루도 애썼어요」과 게임 퐁냥점프·퐁냥대쉬로도 만날 수 있어요.</p>
             <div class="ip-links">
-              <a class="ip-link" href="https://www.youtube.com/@pongnyang" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15.2V8.8l5.4 3.2L10 15.2Z"/></svg><span>@pongnyang</span></a><a class="ip-link" href="updates/pongnyang-today-you-worked-hard/"><span data-i18n="ip3.album">앨범 소식</span></a><a class="ip-link" href="#game"><span data-i18n="ip1.games">게임 보기</span></a><a class="ip-link" href="/ko/videos/pongnyang-window-seed/"><span data-i18n="youtube.episode">1화 창턱의 씨앗 보기</span></a>
+              <a class="ip-link" href="https://www.youtube.com/@pongnyang" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15.2V8.8l5.4 3.2L10 15.2Z"/></svg><span>@pongnyang</span></a><a class="ip-link" href="updates/pongnyang-today-you-worked-hard/"><span data-i18n="ip3.album">앨범 소식</span></a><a class="ip-link" href="/ko/videos/pongnyang-window-seed/"><span data-i18n="youtube.episode">1화 창턱의 씨앗 보기</span></a>
             </div>
           </article>
           <article class="ip-card" id="kids">
@@ -945,6 +953,65 @@
               <a class="ip-link" href="https://www.youtube.com/@panglovechu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15.2V8.8l5.4 3.2L10 15.2Z"/></svg><span>@panglovechu</span></a>
             </div>
           </article>
+          <article class="ip-card" id="games">
+            <div class="ip-badge game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg></div>
+            <div class="ip-kind" data-i18n="ip5.kind">게임 레이블</div>
+            <h3 class="ip-name" data-i18n="ip5.name">퐁냥 게임</h3>
+            <p class="ip-desc" data-i18n="ip5.desc">퐁냥이 주인공인 캐주얼 게임. 퐁냥점프·퐁냥대쉬를 서비스 중이고, 대쉬 후속작과 퐁냥 전쟁(가제)을 개발하고 있어요.</p>
+            <div class="ip-links">
+              <a class="ip-link" href="#game"><span data-i18n="ip1.games">게임 보기</span></a><a class="ip-link" href="https://www.youtube.com/@PangChuStudio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15.2V8.8l5.4 3.2L10 15.2Z"/></svg><span>@PangChuStudio</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ANNOUNCEMENTS -->
+    <section class="announce-section" id="announcements">
+      <div class="wrap">
+        <div class="section-label" data-i18n="ann.label">공지사항</div>
+        <div class="section-title" data-i18n="ann.title">업데이트 및 공지</div>
+        <div class="section-sub" data-i18n="ann.sub">팡츄 스튜디오의 최신 소식을 확인하세요.</div>
+        <div class="announce-list">
+          <details class="announce-item announce-accordion">
+            <summary class="announce-summary"><span class="announce-badge badge-important" data-i18n="ann.badge.important">중요</span><span class="announce-game" data-i18n="tag.music">음악</span><span class="announce-title" data-i18n="ann14.title">퐁냥 ‘오늘 하루도 애썼어요’ 앨범 발매 승인</span><time class="announce-date" datetime="2026-11-24T19:31:32+09:00">2026.11.24</time><span class="announce-chevron" aria-hidden="true"></span></summary>
+            <div class="announce-desc"><span data-i18n="ann14.desc">퐁냥의 앨범 ‘오늘 하루도 애썼어요’가 발매 승인되었습니다. 발매 예정일은 2026년 11월 29일입니다.</span> <a class="announce-detail-link" href="updates/pongnyang-today-you-worked-hard/" data-i18n="ann14.link">앨범 발매 공지 보기</a></div>
+          </details>
+          <details class="announce-item announce-accordion">
+            <summary class="announce-summary"><span class="announce-badge badge-new" data-i18n="ann.badge.new">신규</span><span class="announce-game" data-i18n="tag.studio">스튜디오</span><span class="announce-title" data-i18n="ann13.title">말랑냥이가 퐁냥으로 이름을 바꿨어요</span><time class="announce-date">2026.10.24</time><span class="announce-chevron" aria-hidden="true"></span></summary>
+            <div class="announce-desc"><span data-i18n="ann13.desc">말랑냥이 시리즈의 새 이름은 퐁냥입니다. 말랑냥이점프는 퐁냥점프로, 말랑냥이 대쉬는 퐁냥대쉬로 바뀌며 스토어 이름도 차례대로 바뀌고 있습니다. 퐁냥 공식 유튜브 채널도 새로 열었어요.</span> <a class="announce-detail-link" href="https://www.youtube.com/@pongnyang" target="_blank" rel="noopener" data-i18n="ann13.link">유튜브 채널 보기</a></div>
+          </details>
+          <details class="announce-item announce-accordion">
+            <summary class="announce-summary"><span class="announce-badge badge-new" data-i18n="ann.badge.new">신규</span><span class="announce-game" data-i18n="tag.dash">대쉬</span><span class="announce-title" data-i18n="ann12.title">퐁냥대쉬 Google Play 정식 출시</span><time class="announce-date">2026.09.14</time><span class="announce-chevron" aria-hidden="true"></span></summary>
+            <div class="announce-desc"><span data-i18n="ann12.desc">퐁냥대쉬가 Google Play(Android)에 정식 출시되었습니다. iPhone 버전도 App Store에서 내려받을 수 있습니다.</span> <a class="announce-detail-link" href="https://play.google.com/store/apps/details?id=com.malangnyangi.dash" target="_blank" rel="noopener" data-i18n="ann12.link">Google Play에서 받기</a> <a class="announce-detail-link" href="https://apps.apple.com/app/id6805716014" target="_blank" rel="noopener">App Store</a></div>
+          </details>
+          <details class="announce-item announce-accordion">
+            <summary class="announce-summary"><span class="announce-badge badge-new" data-i18n="ann.badge.new">신규</span><span class="announce-game" data-i18n="tag.jump">점프</span><span class="announce-title" data-i18n="ann11.title">퐁냥점프 패치노트</span><time class="announce-date">2026.08.13</time><span class="announce-chevron" aria-hidden="true"></span></summary>
+            <div class="announce-desc"><span data-i18n="ann11.desc">버전별 변경 내용을 게시글 하나에 최신순으로 모아 확인할 수 있습니다.</span> <a class="announce-detail-link" href="updates/#patch-notes" data-i18n="ann11.link">전체 패치노트 보기</a></div>
+          </details>
+        </div>
+        <div class="announce-footer">
+          <p class="announce-home-note" data-i18n="ann.homeNote">홈페이지에는 최신 4개만 표시하며, 이전 소식은 공지 게시판에 보관합니다.</p>
+          <a class="announce-all-link" href="updates/"><span data-i18n="ann.all">전체 공지 보기</span><span class="announce-count">13</span><span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+
+    <!-- MAKING: 제작 방식 -->
+    <section class="making-section" id="making">
+      <div class="wrap">
+        <div class="section-label" data-i18n="make.label">제작 방식</div>
+        <div class="section-title" data-i18n="make.title">기획은 직접, 제작은 AI와 함께</div>
+        <div class="section-sub" data-i18n="make.sub">팡츄 스튜디오가 AI 레이블로 작품을 만드는 방식입니다.</div>
+        <div class="making-grid">
+          <div class="making-tile"><strong data-i18n="make1.title">오리지널 캐릭터와 이야기</strong><span data-i18n="make1.desc">캐릭터·세계관·대본은 스튜디오가 직접 기획하고 씁니다.</span></div>
+          <div class="making-tile"><strong data-i18n="make2.title">생성형 AI로 제작</strong><span data-i18n="make2.desc">영상·이미지·음악은 생성형 AI 도구로 만들고, 공개 전에 스튜디오가 직접 편집하고 검수합니다.</span></div>
+          <div class="making-tile"><strong data-i18n="make3.title">하나의 세계관, 여러 형식</strong><span data-i18n="make3.desc">같은 캐릭터가 게임·애니메이션·음악·드라마를 오갑니다.</span></div>
         </div>
       </div>
     </section>
@@ -958,11 +1025,6 @@
         <div class="section-title" data-i18n="games.title">PangChu Studio 게임</div>
         <div class="section-sub" data-i18n="games.sub">부드럽고 귀엽게, 짧고 산뜻하게 즐기는 게임들.</div>
         <article class="game-card">
-          <div class="game-visual">
-            <div class="banner-frame">
-              <img src="../images/pongnyang-game-cover-2d.jpg" alt="퐁냥점프 2D 일러스트" width="1280" height="720" decoding="async" />
-            </div>
-          </div>
           <div class="game-body">
             <span class="game-tag" data-i18n="game.tag">귀여운 캐주얼 점프 게임</span>
             <h2 class="game-title" data-i18n="game.title">퐁냥점프</h2>
@@ -996,11 +1058,6 @@
         </article>
 
         <article class="game-card">
-          <div class="game-visual">
-            <div class="banner-frame">
-              <img src="../images/pongnyang-game-cover-2d.jpg" alt="퐁냥대쉬 2D 일러스트" width="1280" height="720" decoding="async" loading="lazy" />
-            </div>
-          </div>
           <div class="game-body">
             <span class="game-tag" data-i18n="dash.tag">3D 고양이 러닝 어드벤처</span>
             <h2 class="game-title" data-i18n="dash.title">퐁냥대쉬</h2>
@@ -1193,56 +1250,6 @@
         </section>
 
 
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- ANNOUNCEMENTS -->
-    <section class="announce-section" id="announcements">
-      <div class="wrap">
-        <div class="section-label" data-i18n="ann.label">공지사항</div>
-        <div class="section-title" data-i18n="ann.title">업데이트 및 공지</div>
-        <div class="section-sub" data-i18n="ann.sub">팡츄 스튜디오의 최신 소식을 확인하세요.</div>
-        <div class="announce-list">
-          <details class="announce-item announce-accordion">
-            <summary class="announce-summary"><span class="announce-badge badge-important" data-i18n="ann.badge.important">중요</span><span class="announce-game" data-i18n="tag.music">음악</span><span class="announce-title" data-i18n="ann14.title">퐁냥 ‘오늘 하루도 애썼어요’ 앨범 발매 승인</span><time class="announce-date" datetime="2026-11-24T19:31:32+09:00">2026.11.24</time><span class="announce-chevron" aria-hidden="true"></span></summary>
-            <div class="announce-desc"><span data-i18n="ann14.desc">퐁냥의 앨범 ‘오늘 하루도 애썼어요’가 발매 승인되었습니다. 발매 예정일은 2026년 11월 29일입니다.</span> <a class="announce-detail-link" href="updates/pongnyang-today-you-worked-hard/" data-i18n="ann14.link">앨범 발매 공지 보기</a></div>
-          </details>
-          <details class="announce-item announce-accordion">
-            <summary class="announce-summary"><span class="announce-badge badge-new" data-i18n="ann.badge.new">신규</span><span class="announce-game" data-i18n="tag.studio">스튜디오</span><span class="announce-title" data-i18n="ann13.title">말랑냥이가 퐁냥으로 이름을 바꿨어요</span><time class="announce-date">2026.10.24</time><span class="announce-chevron" aria-hidden="true"></span></summary>
-            <div class="announce-desc"><span data-i18n="ann13.desc">말랑냥이 시리즈의 새 이름은 퐁냥입니다. 말랑냥이점프는 퐁냥점프로, 말랑냥이 대쉬는 퐁냥대쉬로 바뀌며 스토어 이름도 차례대로 바뀌고 있습니다. 퐁냥 공식 유튜브 채널도 새로 열었어요.</span> <a class="announce-detail-link" href="https://www.youtube.com/@pongnyang" target="_blank" rel="noopener" data-i18n="ann13.link">유튜브 채널 보기</a></div>
-          </details>
-          <details class="announce-item announce-accordion">
-            <summary class="announce-summary"><span class="announce-badge badge-new" data-i18n="ann.badge.new">신규</span><span class="announce-game" data-i18n="tag.dash">대쉬</span><span class="announce-title" data-i18n="ann12.title">퐁냥대쉬 Google Play 정식 출시</span><time class="announce-date">2026.09.14</time><span class="announce-chevron" aria-hidden="true"></span></summary>
-            <div class="announce-desc"><span data-i18n="ann12.desc">퐁냥대쉬가 Google Play(Android)에 정식 출시되었습니다. iPhone 버전도 App Store에서 내려받을 수 있습니다.</span> <a class="announce-detail-link" href="https://play.google.com/store/apps/details?id=com.malangnyangi.dash" target="_blank" rel="noopener" data-i18n="ann12.link">Google Play에서 받기</a> <a class="announce-detail-link" href="https://apps.apple.com/app/id6805716014" target="_blank" rel="noopener">App Store</a></div>
-          </details>
-          <details class="announce-item announce-accordion">
-            <summary class="announce-summary"><span class="announce-badge badge-new" data-i18n="ann.badge.new">신규</span><span class="announce-game" data-i18n="tag.jump">점프</span><span class="announce-title" data-i18n="ann11.title">퐁냥점프 패치노트</span><time class="announce-date">2026.08.13</time><span class="announce-chevron" aria-hidden="true"></span></summary>
-            <div class="announce-desc"><span data-i18n="ann11.desc">버전별 변경 내용을 게시글 하나에 최신순으로 모아 확인할 수 있습니다.</span> <a class="announce-detail-link" href="updates/#patch-notes" data-i18n="ann11.link">전체 패치노트 보기</a></div>
-          </details>
-        </div>
-        <div class="announce-footer">
-          <p class="announce-home-note" data-i18n="ann.homeNote">홈페이지에는 최신 4개만 표시하며, 이전 소식은 공지 게시판에 보관합니다.</p>
-          <a class="announce-all-link" href="updates/"><span data-i18n="ann.all">전체 공지 보기</span><span class="announce-count">13</span><span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-
-    <!-- MAKING: 제작 방식 -->
-    <section class="making-section" id="making">
-      <div class="wrap">
-        <div class="section-label" data-i18n="make.label">제작 방식</div>
-        <div class="section-title" data-i18n="make.title">기획은 직접, 제작은 AI와 함께</div>
-        <div class="section-sub" data-i18n="make.sub">팡츄 스튜디오가 AI 레이블로 작품을 만드는 방식입니다.</div>
-        <div class="making-grid">
-          <div class="making-tile"><strong data-i18n="make1.title">오리지널 캐릭터와 이야기</strong><span data-i18n="make1.desc">캐릭터·세계관·대본은 스튜디오가 직접 기획하고 씁니다.</span></div>
-          <div class="making-tile"><strong data-i18n="make2.title">생성형 AI로 제작</strong><span data-i18n="make2.desc">영상·이미지·음악은 생성형 AI 도구로 만들고, 공개 전에 스튜디오가 직접 편집하고 검수합니다.</span></div>
-          <div class="making-tile"><strong data-i18n="make3.title">하나의 세계관, 여러 형식</strong><span data-i18n="make3.desc">같은 캐릭터가 게임·애니메이션·음악·드라마를 오갑니다.</span></div>
-        </div>
       </div>
     </section>
 
