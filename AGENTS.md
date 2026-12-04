@@ -137,7 +137,7 @@
 
 ### 사이트 정체성
 - 이 사이트의 1차 정체성은 `PongNyang Jump` 단독 게임 랜딩페이지가 아니라 `PangChu Studio` 공식 홈페이지다.
-- 2026-12-04부터 PangChu Studio는 "AI 크리에이티브 레이블"로 소개한다. 오리지널 IP는 퐁냥(힐링 음악·애니메이션·게임), 퐁냥 키즈, 퐁냥 AI 뮤직, 서하 시리즈(AI 드라마, 채널 `@panglovechu`) 4개다.
+- 2026-12-04부터 PangChu Studio는 "AI 크리에이티브 레이블"로 소개한다. 오리지널 IP는 퐁냥(= 퐁냥 AI 뮤직 채널 `@pongnyang`, AI 힐링 음악·애니메이션·게임), 퐁냥 키즈(`@PongNyangKids`), 서하 시리즈(AI 드라마, 채널 `@panglovechu`) 3개다. 퐁냥 AI 뮤직은 별도 IP가 아니라 `@pongnyang` 채널이다.
 - 메인 섹션 순서: 히어로 → 오리지널 IP(`#label`, 퐁냥 카드에 `#youtube` 앵커) → 게임(`#game`, 준비 중인 후속작 카드 포함) → 공지 → 제작 방식(`#making`) → FAQ → 문의 → 링크.
 - 레이블 문구는 `label-i18n.js`(window.LABEL_T)에 5개 언어로 있고, 각 메인 페이지 T에 합쳐진다. 같은 키의 정적 문구도 각 언어로 맞춘다.
 - Exploded View 등 팡츄 스튜디오와 연결을 드러내지 않기로 한 채널은 홈페이지·구조화 데이터·llms.txt에 넣지 않는다.
