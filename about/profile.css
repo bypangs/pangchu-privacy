@@ -39,3 +39,5 @@ body {
 .profile-main dd { margin: 2px 0 14px; color: var(--color-fg2); }
 .profile-main a { color: #155a8f; text-decoration: underline; text-underline-offset: 3px; }
 .profile-main a:focus-visible, .profile-header a:focus-visible { outline: 2px solid #155a8f; outline-offset: 3px; }
+
+html[lang="ko"] .profile-main { word-break: keep-all; overflow-wrap: break-word; }

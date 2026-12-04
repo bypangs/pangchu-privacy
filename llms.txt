@@ -1,0 +1,33 @@
+# PangChu Studio (팡츄 스튜디오)
+
+> PangChu Studio is an AI creative label based in Seoul, South Korea. It creates original IPs and releases them as games, animation, healing music and AI drama. Characters, worlds and scripts are planned and written at the studio; video, images and music are made with generative AI tools and edited and reviewed by the studio before release.
+
+Registered business: 팡츄 스튜디오 (PangChu Studio), business registration no. 870-31-01872. Contact: support@pangchustudio.co.kr (game support, collaborations, licensing, business inquiries).
+
+## Original IPs
+
+- PongNyang (퐁냥): a little white guardian cat with a golden halo. Healing music, animation and the games PongNyang Jump and PongNyang Dash. Renamed from MalangNyang (말랑냥이) on October 24, 2026. YouTube: https://www.youtube.com/@pongnyang
+- PongNyang Kids (퐁냥 키즈): a separate channel for young children with kids animation and children's songs. YouTube: https://www.youtube.com/@PongNyangKids
+- PongNyang AI Music (퐁냥 AI 뮤직): PongNyang's music line of soft healing songs made with AI and released as albums, including "오늘 하루도 애썼어요".
+- Seoha series (서하 시리즈): a black-comedy AI drama in short episodes, 《나 빼고 전부 살짝 고장 난 AI가 된 서울》 — in Seoul, everyone except Seoha has turned into a slightly broken AI. YouTube: https://www.youtube.com/@panglovechu
+
+## Games
+
+- PongNyang Jump (퐁냥점프): casual cat jumping game for Android, iPhone, Windows and Mac. https://pangchustudio.co.kr/videos/malangnyang-jump/
+- PongNyang Dash (퐁냥대쉬): 3D cat running game for Android and iPhone. https://pangchustudio.co.kr/videos/malangnyang-dash/
+- In development: a PongNyang Dash sequel, and PongNyang War (working title), a turn-based strategy game set in the PongNyang world.
+
+## Pages
+
+- [Homepage (English)](https://pangchustudio.co.kr/): label overview, original IPs, games, updates
+- [Homepage (Korean)](https://pangchustudio.co.kr/ko/)
+- [About PangChu Studio](https://pangchustudio.co.kr/about/): label profile and quick facts
+- [About (Korean)](https://pangchustudio.co.kr/ko/about/)
+- [Updates](https://pangchustudio.co.kr/updates/): release notes and announcements
+- [Support](https://pangchustudio.co.kr/support/)
+- [Privacy Policy](https://pangchustudio.co.kr/privacy/)
+- [Terms of Service](https://pangchustudio.co.kr/terms/)
+
+## Other YouTube
+
+- PangChu Studio: gameplay videos and studio news. https://www.youtube.com/@PangChuStudio
